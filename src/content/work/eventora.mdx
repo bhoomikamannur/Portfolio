@@ -1,0 +1,108 @@
+<Section title="Problem and research">
+  <Lead>As lead of Dynamight, the dance club, I was on both sides of the problem: posting events to WhatsApp groups people had muted, and missing events that drowned in unrelated announcements.</Lead>
+  <Cards cols={4} items={[
+    ["Notification fatigue", "Students muted WhatsApp groups to escape spam, then missed updates."],
+    ["Passive discovery", "Events were found by accident, not by intent."],
+    ["No shared calendar", "Clubs planned in isolation, so clashes were constant."],
+    ["Organiser burden", "The same event was posted by hand across email, WhatsApp and notice boards."],
+  ]} />
+  <Note>Observed first-hand, as both organiser and participant.</Note>
+  <Quote by="The insight">People did care. The communication layer was mismatched to the ecosystem it served.</Quote>
+  <p className="max-w-3xl"><strong>How might we</strong> design a platform where clubs reach the students who want to hear from them, with less noise and real visibility into their audience?</p>
+</Section>
+
+<Section title="Before and after" kicker="Communication model">
+  <FlowColumns flows={[
+    { title: "Before: three places, by hand", steps: [
+      ["Organiser", "Posts the same event by hand, again and again"],
+      ["Email, WhatsApp, notice boards", "Each posted separately, into groups students had muted"],
+      ["Students", "Muted groups to escape the spam, then missed updates"],
+    ]},
+    { title: "After: one place", steps: [
+      ["Club lead", "Posts the event to the club’s community"],
+      ["Opt-in clubs and shared calendar", "Every club’s events visible before scheduling"],
+      ["Threads and media", "Reactions, questions and post-event photos"],
+      ["Students", "Hear only from the clubs they chose to follow"],
+    ]},
+  ]} />
+</Section>
+
+<Section title="Process">
+  <Steps items={[
+    ["Hand-drawn wireframes", "Layout, navigation and information hierarchy."],
+    ["Ideation and Canva mockups", "The team ideated together and made the first visual screens in Canva."],
+    ["React frontend", "Built for the full-stack development course. I built most of it."],
+    ["Backend extension", "Node.js and MongoDB, built solo after the course ended."],
+  ]} />
+  <h3 className="mb-4 mt-12 text-2xl">Hand-drawn wireframes</h3>
+  <Grid cols={4}>
+    <Shot id="eventora-sketch-home" caption="Home" />
+    <Shot id="eventora-sketch-club" caption="Club page" />
+    <Shot id="eventora-sketch-calendar" caption="Calendar" />
+    <Shot id="eventora-sketch-profile" caption="Profile" />
+  </Grid>
+  <h3 className="mb-4 mt-12 text-2xl">Canva mockups</h3>
+  <div className="mb-10"><Grid cols={2}>
+    <Shot id="eventora-canva-a" caption="Canva mockups: first visual screens" />
+    <Shot id="eventora-canva-b" />
+  </Grid></div>
+  <h3 className="mb-3 text-2xl">The database pivot</h3>
+  <p className="max-w-3xl">The team had discussed PostgreSQL in the initial plan, so I started building the backend with it. It broke down because of API subscription requirements and network restrictions, so I moved to MongoDB Atlas. MongoDB is NoSQL, which also suited the project: there is room to add any kind of data without a fixed structure.</p>
+</Section>
+
+<Section title="Design decisions">
+  <Cards cols={2} items={[
+    ["Opt-in over broadcast", "A follow is a signal of interest. Reach is smaller by design, but every message lands."],
+    ["A shared calendar for club leads", "Clashes surface at scheduling time, before an event is announced."],
+    ["Threads belong to the club, not the event", "Discussion builds over time, so organisers learn what their audience expects."],
+    ["A record after the event", "Photos and media shared in the thread show real engagement, not perceived interest."],
+  ]} />
+  <Note>Clash warning: scheduling at a booked venue raises a red warning the organiser must confirm; another event on the same date raises a softer amber notice.</Note>
+</Section>
+
+<Section title="User journeys">
+  <FlowColumns flows={[
+    { title: "Student: discovering an event", steps: [
+      ["Sign in", "With Google"],
+      ["Follow clubs", "Only the clubs they care about"],
+      ["See events", "From followed clubs only"],
+      ["Join the thread", "React and ask questions"],
+      ["Share photos", "Add photos and media after the event"],
+    ]},
+    { title: "Club lead: posting an event", steps: [
+      ["Sign in", "With Google"],
+      ["Check the calendar", "See every club’s events first"],
+      ["Add the event", "Clash check built in"],
+      ["Read the thread", "See what the audience expects"],
+      ["See engagement", "Real engagement, not perceived interest"],
+    ]},
+  ]} />
+</Section>
+
+<Section title="Final screens">
+  <Grid cols={4}>
+    <Shot id="eventora-feed" caption="Community feed: events from followed clubs only." />
+    <Shot id="eventora-calendar" caption="Shared calendar: every club’s events in one view." />
+    <Shot id="eventora-clash" caption="Clash warning: clashes are flagged; confirm before adding." />
+    <Shot id="eventora-thread" caption="Club thread: real-time discussion with live online presence." />
+  </Grid>
+  <Action href="https://eventora-f.onrender.com">Open the live app →</Action>
+</Section>
+
+<Section title="Role and reflection">
+  <Quote>We didn’t try to fix WhatsApp or email. We designed a separate space where communication could work on the user’s terms.</Quote>
+  <p className="mb-8 max-w-3xl">Working across design and development in one project showed me that implementation constraints force better design decisions upstream.</p>
+  <Cards cols={3} items={[
+    ["Led", "Problem framing and research, as both club organiser and student."],
+    ["Owned", "The community and thread model and the shared calendar. Both were my ideas; the team ideated and mocked up screens together."],
+    ["Built", "Most of the React frontend, and the entire backend solo: real-time threads, three-tier roles and admin analytics."],
+  ]} />
+  <Note>Built with React, Node.js + Express, MongoDB Atlas, Socket.IO, Google OAuth, Cloudinary, Docker and GitHub Actions.</Note>
+  <h3 className="mb-3 mt-10 text-2xl">Next steps</h3>
+  <ul className="list-disc pl-5">
+    <li>RSVP and attendance, to measure actual interest against expressed interest</li>
+    <li>Personalised event recommendations</li>
+    <li>Payments for ticketed events</li>
+    <li>Live streaming for large events</li>
+  </ul>
+</Section>

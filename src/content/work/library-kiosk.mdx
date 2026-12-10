@@ -1,0 +1,103 @@
+<Section title="Problem and research">
+  <Lead>The kiosk processed transactions but confused users at nearly every step: small text, low contrast, no feedback after actions, and no back button.</Lead>
+  <p className="mb-10 max-w-3xl">A survey of 45 users (44 use the kiosk regularly), pilot-tested beforehand and followed up with short interviews.</p>
+  <Stats items={[
+    ["87%", "needed 2+ attempts for the fingerprint scan to be accepted"],
+    ["58%", "didn’t know the kiosk had a catalogue / browse feature at all"],
+    ["64%", "felt confused or stuck at least sometimes"],
+    ["2.96", "out of 5 average visual appeal, the lowest-rated metric"],
+  ]} />
+</Section>
+
+<Section title="Insights">
+  <Table head={["Observation", "What the literature says", "Design opportunity"]} rows={[
+    ["87% needed 2+ fingerprint attempts", "Visual guidance improves biometric success rates", "Illustrated placement screen with a directional arrow"],
+    ["Only 38% found text, contrast and layout comfortable to read", "High contrast and large touch targets reduce errors", "Larger icons, higher-contrast text, one navy palette"],
+    ["Users were unsure a borrow or return had succeeded", "Clear feedback eliminates uncertainty", "Success and error screens for every outcome"],
+  ]} />
+</Section>
+
+<Section title="Heuristic evaluation" kicker="Nielsen’s heuristics · six of ten shown">
+  <Table head={["Heuristic", "Old", "Fix"]} rows={[
+    ["Visibility of system status", "No feedback on scans or results", "Success and error screens after every borrow and return"],
+    ["User control & freedom", "No back button on several screens", "Back button on every screen; returning a book needs no login"],
+    ["Match with the real world", "Fingerprint visual didn’t match the scanner", "Illustration matches the real scanner, with an arrow"],
+    ["Error prevention", "No placement guidance before scanning", "Placement instructions before every scan"],
+    ["Recognition over recall", "Users had to remember steps", "Icons and labels on every action"],
+    ["Help users recover from errors", "No error messages after failed actions", "Error screens with a clear next step"],
+  ]} />
+</Section>
+
+<Section title="Process and scope">
+  <Steps items={[
+    ["Mind mapping", "Clustered the research findings"],
+    ["Wireframes", "Low-fidelity layouts for flow and navigation"],
+    ["Heuristic mapping", "Each screen checked against Nielsen’s ten"],
+    ["High-fidelity redesign", "Built in Figma on photos of the real kiosk"],
+    ["Peer critique", "Three passes of the screen set"],
+  ]} />
+  <p className="mb-5 mt-12">Prioritised by frequency, impact and feasibility within a UI-only scope.</p>
+  <Cards cols={4} items={[
+    ["P1 · Must fix", "Fingerprint placement, confirmation prompts, text size and contrast, book status, prominent catalogue, guided flow"],
+    ["P2 · Should fix", "Aesthetics, iconography, borrow duration, layout spacing, first-time instruction card"],
+    ["P3 · Future", "Tutorial page, animated tips, multi-language"],
+    ["Out of scope", "Sensor accuracy, scanner speed, touchscreen glitches, RFID errors, backend performance"],
+  ]} />
+</Section>
+
+<Section title="Before and after">
+  <BeforeAfter title="Fingerprint screen" problem="87% needed 2+ attempts. The old screen gave no sign of where the sensor was." decision="An illustrated placement screen with an arrow matching the physical scanner.">
+    <Shot id="kiosk-old-fingerprint" caption="Before" />
+    <Shot id="kiosk-new-fingerprint" caption="After" />
+  </BeforeAfter>
+  <BeforeAfter title="Home screen" problem="58% didn’t know the kiosk had a catalogue." decision="Catalogue promoted to an equal-weight action on the home screen.">
+    <Shot id="kiosk-old-home" caption="Before" />
+    <Shot id="kiosk-new-home" caption="After" />
+  </BeforeAfter>
+</Section>
+
+<Section title="User flow" kicker="Home screen, then per task">
+  <FlowColumns flows={[
+    { title: "Borrow / Renew", steps: [
+      ["Fingerprint entry", "Illustrated sensor with a directional arrow"],
+      ["Account details", "Profile, fines, checkouts"],
+      ["Borrow / Renew", "Book table with Borrow and Renew actions"],
+      ["Place the books", "Placement instructions before book detection"],
+      ["Success or error", "“Book(s) Issued Successfully” with the due date, or a clear next step"],
+    ]},
+    { title: "Return book(s)", steps: [
+      ["Return book(s)", "No login required"],
+      ["Place the books", "Placement instructions before book detection"],
+      ["Success or error", "Success screen, “Can’t recognise book(s)” or “Could not return book”"],
+    ]},
+    { title: "KRC books catalog", steps: [["Catalogue", "Search, plus department shortcuts"]] },
+  ]} />
+</Section>
+
+<Section title="Final screens">
+  <Shot id="kiosk-final-home" caption="Home: three equal-weight actions and an instructions tile." className="mb-6" />
+  <Grid cols={2}>
+    <Shot id="kiosk-final-fingerprint" caption="Fingerprint: sensor illustration and arrow" />
+    <Shot id="kiosk-final-return" caption="Return: no login needed" />
+  </Grid>
+  <Shot id="kiosk-final-borrow" caption="Borrow: book table, placement instructions, then a success or error screen." className="my-6" />
+  <Grid cols={2}>
+    <Shot id="kiosk-final-account" caption="Account: profile, fines, checkouts" />
+    <Shot id="kiosk-final-catalog" caption="Catalogue: search and department shortcuts" />
+  </Grid>
+</Section>
+
+<Section title="Reflection">
+  <Cards cols={3} items={[
+    ["Go to the machine", "Standing at the kiosk showed me the fingerprint problem first. The survey of 45 users then showed how common it was."],
+    ["Name problems the same way", "Nielsen’s heuristics gave the three of us one vocabulary, so we could agree quickly on what to fix first."],
+    ["Small gaps leave people stuck", "A missing back button and no feedback after a scan were cheap to fix, but people explore by tapping and had no way out."],
+  ]} />
+  <Note>The redesign is UI only. Sensor accuracy and scanner speed were out of scope, and the new screens haven’t been tested with users yet.</Note>
+  <h3 className="mb-3 mt-10 text-2xl">Next steps</h3>
+  <ul className="list-disc pl-5">
+    <li>Usability testing on the redesigned prototype</li>
+    <li>Live scan feedback and an error/retry screen for fingerprint</li>
+    <li>Multilingual support and accessibility options</li>
+  </ul>
+</Section>

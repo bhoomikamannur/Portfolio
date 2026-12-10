@@ -1,0 +1,100 @@
+<Section title="Problem and research">
+  <Lead>How do people search, evaluate, compare and choose food on Zomato?</Lead>
+  <p className="mb-8 max-w-3xl">34 survey responses and 10 semi-structured interviews (the core dataset), analysed into 5 themes. 25 of 34 rated finding what they wanted 3–4 out of 5. 23 of 34 rated deciding what to order 3 or lower.</p>
+  <Stats items={[
+    ["17/34", "start by searching for a specific dish"],
+    ["30/34", "weigh ratings when choosing"],
+    ["29/34", "weigh price when choosing"],
+    ["22/34", "weigh offers when choosing"],
+  ]} />
+</Section>
+
+<Section title="Insights">
+  <Lead>The difficulty seems to be less about finding options and more about choosing confidently among them.</Lead>
+  <Cards items={[
+    ["Finding is not deciding", "Finding food was rated easier than deciding what to order."],
+    ["Familiarity is a shortcut", "People return to places they have eaten before; unfamiliar food needs more information."],
+    ["Several criteria at once", "Ratings, price, offers, reviews and delivery charges all weigh in."],
+    ["Comparison creates effort", "Comparing means repeated searching or checking other delivery apps."],
+    ["Context changes the effort", "Craving, time and budget change how much effort a choice takes."],
+  ]} />
+  <Quote by="Interview participant">“I usually choose a store where I’ve eaten before.”</Quote>
+</Section>
+
+<Section title="Measuring effort" kicker="Three lightweight models, one task">
+  <h3 className="mb-3 text-xl">Fitts’s law · pointing effort</h3>
+  <Table head={["Target", "Index", "Effort"]} rows={[
+    ["Search field", "0.49", "Low"],
+    ["Restaurant card", "0.55", "Low"],
+    ["Filter chip", "0.89", "Moderate"],
+    ["Small icon", "3.09", "High"],
+    ["Back icon", "3.35", "High"],
+  ]} />
+  <Note>Approximate mobile geometry: a relative comparison, not a measurement.</Note>
+  <h3 className="mb-3 mt-10 text-xl">Hick–Hyman · decision load</h3>
+  <Table head={["Situation", "Load"]} rows={[
+    ["Visible choices, narrow intent", "2.32 bits"],
+    ["Visible choices, typical result set", "3.17 bits"],
+    ["Visible choices, broad exploration", "3.70 bits"],
+  ]} />
+  <h3 className="mb-3 mt-10 text-xl">KLM–GOMS · time</h3>
+  <Table head={["Path", "Estimate"]} rows={[
+    ["Manual search path", "≈ 11.2 s"],
+    ["Familiar shortcut", "≈ 5.0 s"],
+  ]} />
+  <Note>Illustrative estimate, motor and mental operators only.</Note>
+  <Quote>Both physical and cognitive effort peak at comparison.</Quote>
+</Section>
+
+<Section title="Walkthrough and heuristics">
+  <Table head={["Step", "Question", "Finding"]} rows={[
+    ["Search", "Can I tell where to begin?", "Several discovery routes compete with direct search."],
+    ["Results", "Can I identify the best next action?", "Many cards and filters increase scanning."],
+    ["Detail", "Can I connect visible info to my decision?", "Price, delivery and dish details need deeper inspection."],
+    ["Compare", "Do I know how to compare?", "No single comparison workspace: the user manages the loop."],
+    ["Choose", "Do I feel confident enough?", "Confidence depends on combining several signals mentally."],
+  ]} />
+</Section>
+
+<Section title="Design direction" kicker="How might we">
+  <Lead>Help users compare a few relevant food options more easily, while keeping the familiar ordering flow?</Lead>
+  <Cards cols={4} items={[
+    ["Reduce comparison effort", "Make differences easy to scan, without repeated navigation."],
+    ["Surface key information", "Bring price, rating, delivery and food details into the decision moment."],
+    ["Support both user modes", "A fast path for familiar choices, a guided path for exploration."],
+    ["Lower pointing and choice load", "Keep primary actions large, reachable and prioritised."],
+  ]} />
+  <div className="mt-10">
+    <FlowColumns flows={[
+      { title: "Before: memory and backtracking", steps: [["Open A", "Inspect, then go back"], ["Open B", "Inspect, then go back"], ["Compare mentally", "Hold the differences in memory"]] },
+      { title: "After: differences visible together", steps: [["Search", "As before"], ["Select 2–3", "Build a shortlist"], ["Compare", "Side by side"], ["Choose", "Normal menu → cart flow"]] },
+    ]} />
+  </div>
+  <h3 className="mb-4 mt-12 text-2xl">Wireframes</h3>
+  <Shot id="zomato-wireframes" caption="Low-fidelity wireframes, 6 screens" />
+</Section>
+
+<Section title="Final screens">
+  <Grid cols={4}>
+    <Shot id="zomato-results" caption="A Compare action on every restaurant card." />
+    <Shot id="zomato-select" caption="A shortlist bar shows what you’ve picked, with Clear all." />
+    <Shot id="zomato-compare" caption="Rating, price, delivery, offer and reviews side by side." />
+    <Shot id="zomato-cart" caption="“Choose” returns to the familiar menu → cart → checkout flow." />
+  </Grid>
+  <Note>Restaurant names, prices and ratings in these screens are sample content.</Note>
+</Section>
+
+<Section title="Reflection">
+  <Lead>Users rely on different combinations of familiarity, price, ratings, reviews, offers and delivery. The research moved us beyond our own assumptions, and reminded us that an individual complaint isn’t automatically a universal usability problem.</Lead>
+  <p className="max-w-3xl">The evidence is directional: 34 survey responses and 10 interviews, not a statistical claim. The prototype is designed to reduce comparison effort; it is not yet tested with users.</p>
+  <p className="mt-3"><strong>Role:</strong> team of two: research, inspection and redesign.</p>
+  <h3 className="mb-4 mt-10 text-2xl">How we would validate it</h3>
+  <Steps items={[
+    ["Find", "Reach relevant options without confusion."],
+    ["Shortlist", "Select a small set without losing place."],
+    ["Compare", "Read price, rating, delivery and offers quickly."],
+    ["Choose", "Explain why one option was preferred."],
+    ["Continue", "Enter the normal restaurant → menu → cart flow."],
+  ]} />
+  <Quote by="Key test question">Can users make a confident choice with less navigation and less need to remember information?</Quote>
+</Section>
