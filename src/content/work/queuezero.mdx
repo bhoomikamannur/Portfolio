@@ -7,12 +7,14 @@
 </Section>
 
 <Section title="The first build">
-  <Lead>I started early and built a Flutter app alone from the initial brief, before a team was assigned. The backend was later corrupted and rebuilt; Flutter stayed as the frontend.</Lead>
+  <Lead>I started early and built a Flutter app alone from the initial brief, before a team was assigned. </Lead>
   <Steps items={[
     ["Solo build", "Flutter app, 60–70% functional"],
     ["Backend corrupted", "No way to recover it"],
-    ["Rebuilt completely", "Before the hospital visit"],
+    ["Rebuilt from scratch", "After the hospital visit and workflow analysis"],
   ]} />
+  <h3 className="mb-3 mt-10 text-2xl">The pivot</h3>
+  <p className="max-w-3xl">The first build came from the initial requirements alone, with no detail on how the hospital actually worked. When we tried to change it and add a backend, it fell apart and the backend got corrupted. We rebuilt from scratch, this time starting with research: we went to the hospital, analysed how the flow really runs, and built on that. Flutter stayed as the frontend.</p>
 </Section>
 
 <Section title="Hospital workflow" kicker="Three gaps between brief and reality">
@@ -51,10 +53,7 @@
     ["Code", "I built the first Flutter version alone. On the backend I wrote a small part and my teammate wrote most of it."],
   ]} />
   <h3 className="mb-4 mt-12 text-2xl">What I learned</h3>
-  <Cards cols={2} items={[
-    ["See the work before designing it", "My first version came from the brief alone. At the hospital I found three things it got wrong: who adds patients, how referrals chain across rooms, and that patients are referred back."],
-    ["Keep it light for busy staff", "In a busy clinic every extra step costs time, so the system has to make work lighter for receptionists and doctors, not add to it."],
-  ]} />
+  <p className="max-w-3xl"><strong>See the work before designing it.</strong> My first version came from the brief alone. At the hospital I found three things it got wrong: who adds patients, how referrals chain across rooms, and that patients are referred back.</p>
   <h3 className="mb-3 mt-10 text-2xl">Next steps</h3>
   <ul className="list-disc pl-5">
     <li>SMS notifications as a patient’s turn approaches</li>

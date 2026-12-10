@@ -1,10 +1,10 @@
 export const about = {
   statement:
-    "I started out wanting to study architecture. I ended up in computer science, and I still look at everything the same way: how is this made, and who is it hard for?",
+    "Most of my projects started with someone struggling at something that should have been easy.",
   paragraphs: [
-    "I’m a final-year CSE student at IIIT Dharwad. My projects start with people: a survey of 45 kiosk users, a day inside a hospital, interviews about ordering food, a club I led that kept missing its own audience. I find where the system and the people using it stopped matching, design the fix in Figma, and build it in code when it needs to be real.",
-    "Outside screens, I collect what other people walk past: leaf veins, grooves in doorsteps, shells, bark, chocolate wrappers. I sketch, and I’m learning Korean. That habit of noticing is what led me from code to design.",
-    "I led Dynamight, the dance club at IIIT Dharwad, in 2025–26: 40+ members, Garba Night, the cultural fest. Running it showed me both sides of the problem that became Eventora. I also play carrom and basketball for the college.",
+    "I’m a final-year CSE student at IIIT Dharwad. I start with people: a survey of 45 kiosk users, a day inside a hospital, interviews about ordering food, a club I led that kept missing its own audience. Then I find where the system and the people using it stopped matching, design the fix in Figma, and build it in code when it needs to be real.",
+    "Being able to build shapes how I design. I know what an idea costs to implement, and I can take it all the way to a working app, as I did with Eventora and QueueZero.",
+    "I led Dynamight, the dance club at IIIT Dharwad, in 2025–26: 40+ members, Garba Night, the cultural fest. Running it showed me both sides of the problem that became Eventora. I also play carrom and basketball for the college, and I sketch in my free time.",
   ],
   focus: ["UX Research", "Interaction Design", "Full-stack Development"],
 };

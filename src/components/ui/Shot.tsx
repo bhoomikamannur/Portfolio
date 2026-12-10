@@ -24,10 +24,10 @@ export function Shot({ id, caption, className = "" }: Props) {
   );
 
   return (
-    <figure className={`${frame === "phone" ? "mx-auto w-full max-w-[260px]" : "w-full"} ${className}`}>
+    <figure className={`${frame === "phone" || frame === "bare" ? "mx-auto w-full max-w-[260px]" : "w-full"} ${className}`}>
       {frame === "phone" && (
-        <div className="overflow-hidden rounded-[2rem] border-[7px] border-ink bg-ink">
-          <div className="overflow-hidden rounded-[1.55rem] bg-paper">{screen}</div>
+        <div className="overflow-hidden rounded-[1.6rem] border-[3px] border-ink bg-ink">
+          <div className="overflow-hidden rounded-[1.3rem] bg-paper">{screen}</div>
         </div>
       )}
       {frame === "browser" && (
@@ -38,6 +38,7 @@ export function Shot({ id, caption, className = "" }: Props) {
           {screen}
         </div>
       )}
+      {frame === "bare" && <div className="overflow-hidden rounded-[1.25rem] shadow-[0_2px_14px_rgba(42,33,28,0.14)]">{screen}</div>}
       {frame === "plain" && <div className="overflow-hidden rounded-lg border border-line bg-paper">{screen}</div>}
       {caption && <figcaption className="mt-3 text-sm text-muted">{caption}</figcaption>}
     </figure>

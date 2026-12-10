@@ -7,7 +7,7 @@
     ["Organiser burden", "The same event was posted by hand across email, WhatsApp and notice boards."],
   ]} />
   <Note>Observed first-hand, as both organiser and participant.</Note>
-  <Quote by="The insight">People did care. The communication layer was mismatched to the ecosystem it served.</Quote>
+  <Quote by="The insight">Students did want to hear about events. The problem was the channels: WhatsApp groups, email and notice boards were never built for announcing events, so updates got muted or lost.</Quote>
   <p className="max-w-3xl"><strong>How might we</strong> design a platform where clubs reach the students who want to hear from them, with less noise and real visibility into their audience?</p>
 </Section>
 
@@ -31,7 +31,7 @@
   <Steps items={[
     ["Hand-drawn wireframes", "Layout, navigation and information hierarchy."],
     ["Ideation and Canva mockups", "The team ideated together and made the first visual screens in Canva."],
-    ["React frontend", "Built for the full-stack development course. I built most of it."],
+    ["React frontend", "The team of four built the first version for the full-stack development course. After that I built the major features."],
     ["Backend extension", "Node.js and MongoDB, built solo after the course ended."],
   ]} />
   <h3 className="mb-4 mt-12 text-2xl">Hand-drawn wireframes</h3>
@@ -42,9 +42,13 @@
     <Shot id="eventora-sketch-profile" caption="Profile" />
   </Grid>
   <h3 className="mb-4 mt-12 text-2xl">Canva mockups</h3>
-  <div className="mb-10"><Grid cols={2}>
-    <Shot id="eventora-canva-a" caption="Canva mockups: first visual screens" />
-    <Shot id="eventora-canva-b" />
+  <div className="mb-10 max-w-3xl"><Grid cols={3}>
+    <Shot id="eventora-canva-home" caption="Home" />
+    <Shot id="eventora-canva-communities" caption="Communities" />
+    <Shot id="eventora-canva-club" caption="Community home, member view" />
+    <Shot id="eventora-canva-login" caption="Login" />
+    <Shot id="eventora-canva-calendar" caption="Calendar" />
+    <Shot id="eventora-canva-threads" caption="Threads" />
   </Grid></div>
   <h3 className="mb-3 text-2xl">The database pivot</h3>
   <p className="max-w-3xl">The team had discussed PostgreSQL in the initial plan, so I started building the backend with it. It broke down because of API subscription requirements and network restrictions, so I moved to MongoDB Atlas. MongoDB is NoSQL, which also suited the project: there is room to add any kind of data without a fixed structure.</p>
@@ -92,10 +96,11 @@
 <Section title="Role and reflection">
   <Quote>We didn’t try to fix WhatsApp or email. We designed a separate space where communication could work on the user’s terms.</Quote>
   <p className="mb-8 max-w-3xl">Working across design and development in one project showed me that implementation constraints force better design decisions upstream.</p>
-  <Cards cols={3} items={[
+  <Cards cols={2} items={[
     ["Led", "Problem framing and research, as both club organiser and student."],
-    ["Owned", "The community and thread model and the shared calendar. Both were my ideas; the team ideated and mocked up screens together."],
-    ["Built", "Most of the React frontend, and the entire backend solo: real-time threads, three-tier roles and admin analytics."],
+    ["Owned", "The community and thread model, and the shared calendar concept."],
+    ["Team", "The four of us ideated together, made the Canva mockups and built the first version of the frontend."],
+    ["Built", "The major frontend features after the first version, and the entire backend solo: real-time threads, three-tier roles and admin analytics."],
   ]} />
   <Note>Built with React, Node.js + Express, MongoDB Atlas, Socket.IO, Google OAuth, Cloudinary, Docker and GitHub Actions.</Note>
   <h3 className="mb-3 mt-10 text-2xl">Next steps</h3>

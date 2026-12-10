@@ -30,12 +30,16 @@
 
 <Section title="Process and scope">
   <Steps items={[
-    ["Mind mapping", "Clustered the research findings"],
+    ["Mind mapping", "Mapped every screen and action before drawing anything"],
     ["Wireframes", "Low-fidelity layouts for flow and navigation"],
     ["Heuristic mapping", "Each screen checked against Nielsen’s ten"],
     ["High-fidelity redesign", "Built in Figma on photos of the real kiosk"],
     ["Peer critique", "Three passes of the screen set"],
   ]} />
+  <h3 className="mb-4 mt-12 text-2xl">Mind map</h3>
+  <Shot id="kiosk-mindmap" caption="Every screen and action, mapped from the home screen." />
+  <h3 className="mb-4 mt-12 text-2xl">Wireframes</h3>
+  <Shot id="kiosk-wireframes" caption="Home, My account, and fines with history (red missed deadline, yellow pending, green returned)." />
   <p className="mb-5 mt-12">Prioritised by frequency, impact and feasibility within a UI-only scope.</p>
   <Cards cols={4} items={[
     ["P1 · Must fix", "Fingerprint placement, confirmation prompts, text size and contrast, book status, prominent catalogue, guided flow"],
@@ -75,22 +79,19 @@
 </Section>
 
 <Section title="Final screens">
-  <Shot id="kiosk-final-home" caption="Home: three equal-weight actions and an instructions tile." className="mb-6" />
-  <Grid cols={2}>
+  <Grid cols={3}>
+    <Shot id="kiosk-final-home" caption="Home: three equal-weight actions and an instructions tile" />
     <Shot id="kiosk-final-fingerprint" caption="Fingerprint: sensor illustration and arrow" />
     <Shot id="kiosk-final-return" caption="Return: no login needed" />
-  </Grid>
-  <Shot id="kiosk-final-borrow" caption="Borrow: book table, placement instructions, then a success or error screen." className="my-6" />
-  <Grid cols={2}>
+    <Shot id="kiosk-final-borrow" caption="Borrow: book table, placement instructions, then success or error" />
     <Shot id="kiosk-final-account" caption="Account: profile, fines, checkouts" />
     <Shot id="kiosk-final-catalog" caption="Catalogue: search and department shortcuts" />
   </Grid>
 </Section>
 
 <Section title="Reflection">
-  <Cards cols={3} items={[
-    ["Go to the machine", "Standing at the kiosk showed me the fingerprint problem first. The survey of 45 users then showed how common it was."],
-    ["Name problems the same way", "Nielsen’s heuristics gave the three of us one vocabulary, so we could agree quickly on what to fix first."],
+  <Cards cols={2} items={[
+    ["Watch it in use first", "Watching people at the kiosk showed me the fingerprint problem before any survey did. The 45 responses then showed how widespread it was."],
     ["Small gaps leave people stuck", "A missing back button and no feedback after a scan were cheap to fix, but people explore by tapping and had no way out."],
   ]} />
   <Note>The redesign is UI only. Sensor accuracy and scanner speed were out of scope, and the new screens haven’t been tested with users yet.</Note>
