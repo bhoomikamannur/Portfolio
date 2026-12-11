@@ -14,7 +14,7 @@ html { scroll-behavior: smooth; }
 
 @layer components {
   .shell { @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-12; }
-  .eyebrow { @apply font-label text-xs font-bold uppercase tracking-[0.18em] text-accent; }
+  .eyebrow { @apply font-label text-[13px] font-bold uppercase tracking-[0.18em] text-accent; }
   .card { @apply border border-line bg-paper p-6; border-radius: 4px 28px 4px 28px; }
 }
 

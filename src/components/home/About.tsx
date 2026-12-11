@@ -5,7 +5,6 @@ const entries = [
   ["Education", background.education],
   ["Experience", background.experience],
   ["Leadership", background.leadership],
-  ["Sports", background.sports],
 ] as const;
 
 export function About() {

@@ -10,9 +10,9 @@ export default function Home() {
       <Hero />
       <section id="projects" className="shell scroll-mt-6">
         <h2 className="mb-8 text-4xl sm:text-5xl">Projects</h2>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {projects.map((p, i) => (
-            <Reveal key={p.slug}><ProjectCard project={p} index={i} /></Reveal>
+            <Reveal key={p.slug} className={i === 0 ? "md:col-span-3" : ""}><ProjectCard project={p} index={i} featured={i === 0} /></Reveal>
           ))}
         </div>
       </section>

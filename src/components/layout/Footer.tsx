@@ -22,7 +22,7 @@ export function Footer() {
         <dl className="grid content-start gap-4">
           {contacts.map(([label, text, href]) => (
             <div key={label} className="border-b border-cream/25 pb-3">
-              <dt className="font-label text-xs uppercase tracking-widest text-cream/70">{label}</dt>
+              <dt className="font-label text-[13px] uppercase tracking-widest text-cream/70">{label}</dt>
               <dd><a href={href} className="break-words underline-offset-4 hover:underline">{text}</a></dd>
             </div>
           ))}

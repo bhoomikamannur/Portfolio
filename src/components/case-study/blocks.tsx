@@ -25,9 +25,9 @@ export function Grid({ cols = 3, children }: { cols?: 2 | 3 | 4; children: React
 
 export function Cards({ items, cols = 3 }: { items: string[][]; cols?: 2 | 3 | 4 }) {
   return (
-    <ul className={`grid grid-cols-1 gap-4 ${columns[cols]}`}>
+    <ul className={`grid grid-cols-1 gap-x-6 gap-y-8 ${columns[cols]}`}>
       {items.map(([title, text]) => (
-        <li key={title} className="card">
+        <li key={title} className="border-t-2 border-ink pt-3">
           <h3 className="text-xl">{title}</h3>
           <p className="mt-2 text-[15px] text-muted">{text}</p>
         </li>
@@ -61,7 +61,7 @@ export function Table({ head, rows }: { head: string[]; rows: string[][] }) {
           <tr key={row.join()} className="block border-b border-line py-4 md:table-row md:py-0">
             {row.map((cell, i) => (
               <td key={i} className={`block py-1 pr-4 align-top md:table-cell md:py-4 ${i === 0 ? "font-semibold" : ""}`}>
-                <span className="mr-2 font-label text-[11px] font-bold uppercase tracking-wider text-muted md:hidden">{head[i]}</span>
+                <span className="mr-2 font-label text-[13px] font-bold uppercase tracking-wider text-muted md:hidden">{head[i]}</span>
                 {cell}
               </td>
             ))}
@@ -77,7 +77,7 @@ export function Steps({ items }: { items: string[][] }) {
     <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
       {items.map(([title, text], i) => (
         <li key={title} className="border-t-2 border-accent pt-3">
-          <span className="font-label text-xs font-bold text-accent">0{i + 1}</span>
+          <span className="font-label text-[13px] font-bold text-accent">0{i + 1}</span>
           <h3 className="mt-1 text-lg">{title}</h3>
           <p className="mt-1 text-sm text-muted">{text}</p>
         </li>

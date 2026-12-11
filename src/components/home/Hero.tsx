@@ -12,7 +12,7 @@ export function Hero() {
       </div>
       <div className="border-l-2 border-terracotta pl-6">
         <p className="text-xl leading-relaxed sm:text-2xl">{site.hero}</p>
-        <p className="mt-6 inline-block rounded-full border border-forest px-4 py-1.5 font-label text-xs font-bold uppercase tracking-widest text-forest">
+        <p className="mt-6 inline-block max-w-full rounded-full border border-forest px-4 py-1.5 font-label text-[12px] font-bold uppercase tracking-wider text-forest">
           {site.availability}
         </p>
       </div>

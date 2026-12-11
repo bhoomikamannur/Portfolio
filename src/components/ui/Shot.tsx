@@ -1,16 +1,21 @@
 import { images, type ShotId } from "@/data/images";
+import { ZoomImage } from "@/components/ui/ZoomImage";
 import { findImage } from "@/lib/findImage";
 
-type Props = { id: ShotId; caption?: string; className?: string };
+type Props = { id: ShotId; caption?: string; className?: string; noZoom?: boolean };
 
 /** A screenshot slot. Shows a labelled placeholder until the file exists. */
-export function Shot({ id, caption, className = "" }: Props) {
+export function Shot({ id, caption, className = "", noZoom = false }: Props) {
   const { path, width, height, alt, frame } = images[id];
   const src = findImage(path);
 
   const screen = src ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={alt} width={width} height={height} loading="lazy" className="block h-auto w-full" />
+    noZoom ? (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" className="block h-auto w-full" />
+    ) : (
+      <ZoomImage src={src} alt={alt} width={width} height={height} />
+    )
   ) : (
     <div
       role="img"
@@ -18,8 +23,8 @@ export function Shot({ id, caption, className = "" }: Props) {
       style={{ aspectRatio: `${width} / ${height}` }}
       className="flex flex-col items-center justify-center gap-2 bg-line/40 p-4 text-center"
     >
-      <span className="font-label text-xs font-bold uppercase tracking-widest text-muted">{alt}</span>
-      <code className="break-all text-[11px] text-muted">{path}.png</code>
+      <span className="font-label text-[13px] font-bold uppercase tracking-widest text-muted">{alt}</span>
+      <code className="break-all text-[13px] text-muted">{path}.png</code>
     </div>
   );
 

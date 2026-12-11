@@ -1,6 +1,7 @@
 <Section title="Problem and research">
   <Lead>How do people search, evaluate, compare and choose food on Zomato?</Lead>
   <p className="mb-8 max-w-3xl">34 survey responses and 10 semi-structured interviews (the core dataset), analysed into 5 themes. 25 of 34 rated finding what they wanted 3–4 out of 5. 23 of 34 rated deciding what to order 3 or lower.</p>
+  <Note>Independent concept project. Not affiliated with or commissioned by Zomato.</Note>
   <Stats items={[
     ["17/34", "start by searching for a specific dish"],
     ["30/34", "weigh ratings when choosing"],
@@ -18,10 +19,15 @@
     ["Comparison creates effort", "Comparing means repeated searching or checking other delivery apps."],
     ["Context changes the effort", "Craving, time and budget change how much effort a choice takes."],
   ]} />
-  <Quote by="Interview participant">“I usually choose a store where I’ve eaten before.”</Quote>
+  <Quote by="Interview participant · 4th year, ECE">“If it’s something new, I usually don’t know what I’m getting or how much I’m getting. Then I’m a little hesitant to go try it out.”</Quote>
+  <Quote by="Interview participant · 4th year, CSE">“I have to search again and again to know the comparison for the prices.”</Quote>
 </Section>
 
 <Section title="Measuring effort" kicker="Three lightweight models, one task">
+  <p className="max-w-3xl">Fitts’s law, Hick–Hyman and KLM–GOMS were each applied to the same task. The estimates are approximate and relative: the manual search path comes to about 11.2 s against about 5.0 s for a familiar shortcut, and small icons such as Back are the hardest targets to hit.</p>
+  <details className="mt-6 border-t border-line pt-4">
+    <summary className="inline-flex min-h-[44px] cursor-pointer items-center font-label text-sm font-bold">Show the calculations</summary>
+    <div className="mt-4">
   <h3 className="mb-3 text-xl">Fitts’s law · pointing effort</h3>
   <Table head={["Target", "Index", "Effort"]} rows={[
     ["Search field", "0.49", "Low"],
@@ -43,6 +49,8 @@
     ["Familiar shortcut", "≈ 5.0 s"],
   ]} />
   <Note>Illustrative estimate, motor and mental operators only.</Note>
+    </div>
+  </details>
   <Quote>Both physical and cognitive effort peak at comparison.</Quote>
 </Section>
 
