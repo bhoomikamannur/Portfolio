@@ -8,7 +8,7 @@ export const site = {
   links: {
     linkedin: "https://www.linkedin.com/in/bhoomika-mannur/",
     github: "https://github.com/bhoomikamannur",
-    resume: "https://drive.google.com/file/d/1HJhNVxwpEs_3FqpwXujlVa_1ZWKTl-Dy/view?usp=sharing",
+    resume: "/resume.pdf",
   },
 } as const;
 
