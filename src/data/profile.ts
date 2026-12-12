@@ -15,11 +15,18 @@ export const background = {
     meta: "IIIT Dharwad · 2023–2027 · CGPA 8.75",
     detail: "Minor in Design · Coursework: Full Stack Development",
   },
-  experience: {
-    title: "Development Intern · IDRP, IIIT Dharwad",
-    meta: "For DIMHANS · Dharwad Institute of Mental Health & Neurosciences",
-    detail: "Field research at a working hospital; designed the referral flow for QueueZero.",
-  },
+  experience: [
+    {
+      title: "Research Intern · IDRP, IIIT Dharwad",
+      meta: "Aug–Oct 2025 · For DIMHANS, Dharwad Institute of Mental Health & Neurosciences",
+      detail: "Field research at a working hospital; designed the referral flow for QueueZero.",
+    },
+    {
+      title: "Software Development Intern · Bluestock",
+      meta: "Jun–Jul 2025 · Remote",
+      detail: "Built a responsive IPO module UI in HTML, CSS and JavaScript and connected it to Django APIs.",
+    },
+  ],
   leadership: {
     title: "Dance club lead, Dynamight",
     meta: "IIIT Dharwad · 2025–26 · 40+ members",

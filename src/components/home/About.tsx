@@ -2,9 +2,9 @@ import { DrawRule, Rise } from "@/components/motion/Rise";
 import { about, background } from "@/data/profile";
 
 const entries = [
-  ["Education", background.education],
+  ["Education", [background.education]],
   ["Experience", background.experience],
-  ["Leadership", background.leadership],
+  ["Leadership", [background.leadership]],
 ] as const;
 
 export function About() {
@@ -26,12 +26,16 @@ export function About() {
             </ul>
           </div>
           <div>
-            {entries.map(([label, e], i) => (
+            {entries.map(([label, list], i) => (
               <Rise index={i} key={label} className="border-t border-line py-5">
                 <p className="eyebrow">{label}</p>
-                <h3 className="mt-1 text-lg">{e.title}</h3>
-                <p className="text-sm text-muted">{e.meta}</p>
-                <p className="mt-1 text-[15px]">{e.detail}</p>
+                {list.map((e) => (
+                  <div key={e.title} className="mt-3 first:mt-1">
+                    <h3 className="text-lg">{e.title}</h3>
+                    <p className="text-sm text-muted">{e.meta}</p>
+                    <p className="mt-1 text-[15px]">{e.detail}</p>
+                  </div>
+                ))}
               </Rise>
             ))}
             <Rise index={3} className="border-t border-line py-5">

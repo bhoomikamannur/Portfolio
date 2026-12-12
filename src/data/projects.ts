@@ -28,7 +28,7 @@ export const projects: Project[] = [
     meta: [
       ["Role", "Research, a major share of the analysis, then prototyping"],
       ["Team", "3"],
-      ["Tools", "Figma"],
+      ["Tools", "Figma, Google Forms"],
       ["Status", "Redesign complete in Figma. Usability testing is the next step."],
     ],
   },
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     accent: "#2E4438",
     covers: ["queue-referral"],
     meta: [
-      ["Role", "Development Intern: hospital research, referral flow design, Flutter app"],
+      ["Role", "Research Intern: hospital research, referral flow design, Flutter app"],
       ["Team", "2"],
       ["Built with", "Flutter, Node.js, MongoDB Atlas"],
       ["Status", "Built and demoed to hospital staff."],
