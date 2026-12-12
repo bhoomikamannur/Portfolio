@@ -13,7 +13,7 @@ export const background = {
   education: {
     title: "B.Tech, Computer Science & Engineering",
     meta: "IIIT Dharwad · 2023–2027 · CGPA 8.75",
-    detail: "Coursework: Full Stack Development, Design Thinking & Innovation",
+    detail: "Minor in Design · Coursework: Full Stack Development",
   },
   experience: {
     title: "Development Intern · IDRP, IIIT Dharwad",
@@ -23,7 +23,7 @@ export const background = {
   leadership: {
     title: "Dance club lead, Dynamight",
     meta: "IIIT Dharwad · 2025–26 · 40+ members",
-    detail: "Organises events including Garba Night; takes part in the cultural fest.",
+    detail: "Organised Garba Night and won first place in the dance competition at the Harshtal cultural fest.",
   },
   skills: [
     ["Research", "Interviews, surveys, field observation, thematic analysis"],

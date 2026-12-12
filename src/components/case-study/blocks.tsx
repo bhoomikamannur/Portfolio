@@ -1,12 +1,15 @@
 /** Layout building blocks used inside the MDX case studies. */
+import { Children } from "react";
 import { Reveal } from "@/components/motion/Reveal";
+import { DrawRule, Rise, StepLine } from "@/components/motion/Rise";
 
 export function Section({ title, kicker, children }: { title: string; kicker?: string; children: React.ReactNode }) {
   return (
     <section className="shell py-12">
       <Reveal>
         {kicker && <p className="eyebrow mb-2">{kicker}</p>}
-        <h2 className="mb-8 text-3xl sm:text-4xl">{title}</h2>
+        <h2 className="text-3xl sm:text-4xl">{title}</h2>
+        <DrawRule className="mb-8 mt-3 w-16" />
         {children}
       </Reveal>
     </section>
@@ -20,17 +23,17 @@ export function Lead({ children }: { children: React.ReactNode }) {
 const columns = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-2 lg:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" };
 
 export function Grid({ cols = 3, children }: { cols?: 2 | 3 | 4; children: React.ReactNode }) {
-  return <div className={`grid grid-cols-1 items-start gap-5 ${columns[cols]}`}>{children}</div>;
+  return <div className={`grid grid-cols-1 items-start gap-5 ${columns[cols]}`}>{Children.map(children, (c, i) => <Rise index={i}>{c}</Rise>)}</div>;
 }
 
 export function Cards({ items, cols = 3 }: { items: string[][]; cols?: 2 | 3 | 4 }) {
   return (
     <ul className={`grid grid-cols-1 gap-x-6 gap-y-8 ${columns[cols]}`}>
-      {items.map(([title, text]) => (
-        <li key={title} className="border-t-2 border-ink pt-3">
+      {items.map(([title, text], i) => (
+        <Rise as="li" index={i} key={title} className="border-t-2 border-ink pt-3">
           <h3 className="text-xl">{title}</h3>
           <p className="mt-2 text-[15px] text-muted">{text}</p>
-        </li>
+        </Rise>
       ))}
     </ul>
   );
@@ -39,11 +42,11 @@ export function Cards({ items, cols = 3 }: { items: string[][]; cols?: 2 | 3 | 4
 export function Stats({ items }: { items: string[][] }) {
   return (
     <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-      {items.map(([value, label]) => (
-        <li key={label} className="border-t-2 border-accent pt-3">
+      {items.map(([value, label], i) => (
+        <Rise as="li" index={i} key={label} className="border-t-2 border-accent pt-3">
           <span className="font-display text-5xl font-black text-accent">{value}</span>
           <span className="mt-2 block text-sm">{label}</span>
-        </li>
+        </Rise>
       ))}
     </ul>
   );
@@ -76,11 +79,12 @@ export function Steps({ items }: { items: string[][] }) {
   return (
     <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
       {items.map(([title, text], i) => (
-        <li key={title} className="border-t-2 border-accent pt-3">
+        <Rise as="li" index={i} key={title} className="relative pt-3">
+          <StepLine index={i} />
           <span className="font-label text-[13px] font-bold text-accent">0{i + 1}</span>
           <h3 className="mt-1 text-lg">{title}</h3>
           <p className="mt-1 text-sm text-muted">{text}</p>
-        </li>
+        </Rise>
       ))}
     </ol>
   );

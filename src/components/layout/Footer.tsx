@@ -9,7 +9,7 @@ const contacts = [
 
 export function Footer() {
   return (
-    <footer id="contact" className="mt-24 bg-forest text-cream">
+    <footer id="contact" className="scroll-mt-20 mt-24 bg-forest text-cream">
       <div className="shell grid gap-10 py-16 md:grid-cols-2">
         <div>
           <h2 className="text-4xl sm:text-5xl">Contact</h2>
